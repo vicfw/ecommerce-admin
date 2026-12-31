@@ -15,6 +15,7 @@ import AssignmentReturnIcon from "@mui/icons-material/AssignmentReturn";
 import LocalShippingIcon from "@mui/icons-material/LocalShipping";
 import HomeIcon from "@mui/icons-material/Home";
 import ImageIcon from "@mui/icons-material/Image";
+import CloudSyncIcon from "@mui/icons-material/CloudSync";
 
 const sectionHeaderSx = {
   px: 2.5,
@@ -63,6 +64,11 @@ export const Menu = () => (
         to="/badge"
         primaryText="Badges"
         leftIcon={<LocalOfferIcon />}
+      />
+      <RaMenu.Item
+        to="/importer"
+        primaryText="Importer"
+        leftIcon={<CloudSyncIcon />}
       />
 
       <ListSubheader sx={sectionHeaderSx}>Sales</ListSubheader>

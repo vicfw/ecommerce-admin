@@ -38,6 +38,7 @@ import { DeliveryCostSettings } from "./pages/DeliveryCostSettings";
 import { HomepageEditor } from "./pages/HomepageEditor";
 import { SiteLogoSettings } from "./pages/SiteLogoSettings";
 import { LoginPage } from "./pages/Login";
+import { Importer } from "./pages/Importer";
 import { authProvider } from "./providers/authProvider";
 
 function App() {
@@ -97,6 +98,7 @@ function App() {
         <Resource name="users" list={UserList} edit={UserEdit} />
         <Resource name="comment" list={CommentList} />
         <CustomRoutes>
+          <Route path="/importer" element={<Importer />} />
           <Route path="/delivery-cost" element={<DeliveryCostSettings />} />
           <Route path="/homepage" element={<HomepageEditor />} />
           <Route path="/site-logo" element={<SiteLogoSettings />} />
