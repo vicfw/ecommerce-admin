@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import LinearProgress from "@mui/material/LinearProgress";
@@ -142,6 +143,18 @@ export const Importer = () => {
   const sources = sourcesQuery.data?.sources ?? [];
   const runs = runsQuery.data ?? [];
   const quarantine = quarantineQuery.data ?? [];
+  const isLoading =
+    sourcesQuery.isLoading || runsQuery.isLoading || quarantineQuery.isLoading;
+  const hasLoadError =
+    sourcesQuery.isError || runsQuery.isError || quarantineQuery.isError;
+
+  const retryLoad = () => {
+    void Promise.all([
+      sourcesQuery.refetch(),
+      runsQuery.refetch(),
+      quarantineQuery.refetch(),
+    ]);
+  };
 
   return (
     <Box sx={{ p: 3, display: "flex", flexDirection: "column", gap: 3 }}>
@@ -155,6 +168,26 @@ export const Importer = () => {
           Sync supplier catalogs, manage price markup, and review quarantined items.
         </Typography>
       </Box>
+
+      {isLoading && <LinearProgress aria-label="Loading importer data" />}
+      {hasLoadError && (
+        <Alert
+          severity="error"
+          action={
+            <Button color="inherit" size="small" onClick={retryLoad}>
+              Retry
+            </Button>
+          }
+        >
+          Could not load importer data. Check the API connection and try again.
+        </Alert>
+      )}
+      {!isLoading && !hasLoadError && sources.length === 0 && (
+        <Alert severity="info">
+          No importer sources are configured. Apply the backend migrations to
+          initialize the default supplier.
+        </Alert>
+      )}
 
       {/* Sources */}
       {sources.map((source) => {
