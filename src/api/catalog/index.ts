@@ -2,7 +2,7 @@ import { apiClient, type AxiosResponse } from "../axios";
 import { normalizeListResponse } from "../normalizeList";
 import type { ListParams, ListResponse } from "../types";
 
-/** Admin catalog resources: product, brand, badge, colorImage */
+/** Admin catalog resources: product, brand, and badge */
 export const getCatalogList = async (
   resource: string,
   params: ListParams,

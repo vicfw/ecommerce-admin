@@ -8,6 +8,7 @@ import {
 } from "react-admin";
 import {
   createChildCategory,
+  createLeafCategory,
   createMainCategory,
   createSubChildCategory,
 } from "../../api/category";
@@ -32,6 +33,8 @@ export const CategoryCreate = () => {
         await createChildCategory(data);
       } else if (level === 3) {
         await createSubChildCategory(data);
+      } else if (level === 4) {
+        await createLeafCategory(data);
       } else {
         notify("Please select a valid category level", { type: "error" });
         return;

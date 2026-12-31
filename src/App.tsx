@@ -20,11 +20,6 @@ import {
   BrandEdit,
   BrandList,
 } from "./resources/brands";
-import {
-  ColorImageCreate,
-  ColorImageEdit,
-  ColorImageList,
-} from "./resources/color-images";
 import { BadgeCreate, BadgeEdit, BadgeList } from "./resources/badges";
 import { CouponCreate, CouponEdit, CouponList } from "./resources/coupons";
 import { UserEdit, UserList } from "./resources/users";
@@ -68,12 +63,6 @@ function App() {
           list={BrandList}
           create={BrandCreate}
           edit={BrandEdit}
-        />
-        <Resource
-          name="colorImage"
-          list={ColorImageList}
-          create={ColorImageCreate}
-          edit={ColorImageEdit}
         />
         <Resource
           name="badge"

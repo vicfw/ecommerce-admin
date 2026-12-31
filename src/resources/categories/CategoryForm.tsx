@@ -31,6 +31,7 @@ export const CategoryForm = ({ mode = "create" }: CategoryFormProps) => {
               { id: 1, name: "Parent (Level 1)" },
               { id: 2, name: "Child (Level 2)" },
               { id: 3, name: "Subchild (Level 3)" },
+              { id: 4, name: "Leaf (Level 4)" },
             ]}
             defaultValue={1}
             validate={required()}
@@ -107,21 +108,23 @@ export const CategoryForm = ({ mode = "create" }: CategoryFormProps) => {
                 </Box>
               )}
 
-              {(currentLevel === 2 || currentLevel === 3) && (
+              {currentLevel >= 2 && (
                 <>
                   {mode === "create" && (
                     <Box sx={{ width: "100%" }}>
                       <ReferenceInput
                         source="parentId"
                         reference="category"
-                        filter={{ level: currentLevel === 2 ? 1 : 2 }}
+                        filter={{ level: currentLevel - 1 }}
                       >
                         <SelectInput
                           optionText="name"
                           label={
                             currentLevel === 2
                               ? "Parent Category"
-                              : "Child Category"
+                              : currentLevel === 3
+                                ? "Child Category"
+                                : "Subchild Category"
                           }
                           fullWidth
                           validate={required()}

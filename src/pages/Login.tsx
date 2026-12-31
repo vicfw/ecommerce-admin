@@ -155,7 +155,7 @@ export const LoginPage = () => {
                   onChange={(event) => setCode(event.target.value)}
                   fullWidth
                   autoFocus
-                  inputProps={{ maxLength: 4, inputMode: "numeric" }}
+                  slotProps={{ htmlInput: { maxLength: 4, inputMode: "numeric" } }}
                 />
                 <Button
                   type="submit"

@@ -1,5 +1,7 @@
 import {
   ArrayInput,
+  BooleanInput,
+  FormDataConsumer,
   AutocompleteArrayInput,
   AutocompleteInput,
   NumberInput,
@@ -11,6 +13,13 @@ import {
   TextInput,
 } from "react-admin";
 import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Typography from "@mui/material/Typography";
 import {
   SwatchOption,
   fieldInputText,
@@ -60,7 +69,7 @@ export const ProductForm = () => {
         }}
       >
         <Box sx={{ width: { xs: "100%", md: "calc(50% - 8px)" } }}>
-          <ReferenceInput source="categoryId" reference="category" perPage={50}>
+          <ReferenceInput source="categoryId" reference="category" perPage={100}>
             <AutocompleteInput
               optionText="name"
               label="Category"
@@ -71,7 +80,7 @@ export const ProductForm = () => {
         </Box>
 
         <Box sx={{ width: { xs: "100%", md: "calc(50% - 8px)" } }}>
-          <ReferenceInput source="brandId" reference="brand" perPage={50}>
+          <ReferenceInput source="brandId" reference="brand" perPage={100}>
             <AutocompleteInput optionText="name" label="Brand" fullWidth />
           </ReferenceInput>
         </Box>
@@ -154,6 +163,13 @@ export const ProductForm = () => {
             defaultValue={0}
           />
         </Box>
+        <Box sx={{ width: { xs: "100%", md: "calc(50% - 8px)" } }}>
+          <BooleanInput
+            source="isActive"
+            label="Active (visible on storefront)"
+            defaultValue={true}
+          />
+        </Box>
       </Box>
 
       <Box sx={{ width: "100%" }}>
@@ -167,7 +183,7 @@ export const ProductForm = () => {
       </Box>
 
       <Box sx={{ width: "100%" }}>
-        <ArrayInput source="images" label="Images">
+        <ArrayInput source="images" label="Images (first image is primary)">
           <SimpleFormIterator inline>
             <TextInput
               source=""
@@ -178,15 +194,6 @@ export const ProductForm = () => {
             />
           </SimpleFormIterator>
         </ArrayInput>
-      </Box>
-
-      <Box sx={{ width: "100%" }}>
-        <TextInput
-          source="defaultColorImage"
-          label="Default Color Image URL"
-          helperText="Optional — defaults to the first product image"
-          fullWidth
-        />
       </Box>
 
       <Box sx={{ width: "100%" }}>
@@ -208,26 +215,71 @@ export const ProductForm = () => {
       </Box>
 
       <Box sx={{ width: "100%" }}>
-        <ReferenceArrayInput
-          source="colorImageIds"
-          reference="colorImage"
-          perPage={50}
-        >
+        <ReferenceArrayInput source="categoryIds" reference="category" perPage={100}>
           <AutocompleteArrayInput
-            label="Color Images"
-            optionText={
-              <SwatchOption
-                imageField="colorImage"
-                labelField="name"
-                fallbackAlt="Color"
-              />
-            }
-            inputText={fieldInputText("name")}
-            matchSuggestion={fieldMatchSuggestion("name")}
+            label="All Categories (including secondary)"
+            optionText="name"
             fullWidth
           />
         </ReferenceArrayInput>
       </Box>
+
+      <FormDataConsumer>
+        {({ formData }) => {
+          const variants = Array.isArray(formData?.variants)
+            ? formData.variants
+            : [];
+          if (variants.length === 0) return null;
+
+          return (
+            <Box
+              sx={{
+                width: "100%",
+                p: 2,
+                borderRadius: 2,
+                border: "1px solid",
+                borderColor: "divider",
+              }}
+            >
+              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+                Variants ({variants.length})
+              </Typography>
+              <Table size="small">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Title</TableCell>
+                    <TableCell>SKU</TableCell>
+                    <TableCell>Price</TableCell>
+                    <TableCell>Selling Price</TableCell>
+                    <TableCell>Stock</TableCell>
+                    <TableCell>Status</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {variants.map((v: any) => (
+                    <TableRow key={v.id}>
+                      <TableCell>{v.title}{v.isDefault ? " (Default)" : ""}</TableCell>
+                      <TableCell>{v.sku || "-"}</TableCell>
+                      <TableCell>{Number(v.price).toLocaleString()}</TableCell>
+                      <TableCell>{Number(v.sellingPrice).toLocaleString()}</TableCell>
+                      <TableCell>
+                        {v.isUnlimitedStock ? "Unlimited" : v.stock}
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          size="small"
+                          label={v.isActive ? "Active" : "Inactive"}
+                          color={v.isActive ? "success" : "default"}
+                        />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Box>
+          );
+        }}
+      </FormDataConsumer>
     </Box>
   );
 };

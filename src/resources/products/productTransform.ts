@@ -14,23 +14,22 @@ const toArray = (value: unknown) => {
   return [];
 };
 
-/** Normalize API record (badges/colorImages as objects) into form-friendly shape */
 export const normalizeProductRecord = (record: Record<string, any>) => {
   if (!record) return record;
 
   const badges = extractIds(toArray(record.badges));
 
-  const colorSource =
-    Array.isArray(record.colorImages) || typeof record.colorImages === "string"
-      ? record.colorImages
-      : record.colorImageIds;
-
-  const colorImageIds = extractIds(toArray(colorSource));
+  const categorySource =
+    Array.isArray(record.categories) || typeof record.categories === "string"
+      ? record.categories
+      : record.categoryIds;
+  const categoryIds = extractIds(toArray(categorySource));
 
   return {
     ...record,
     badges,
-    colorImageIds,
+    categoryIds,
+    isActive: record.isActive ?? true,
   };
 };
 
@@ -38,7 +37,7 @@ export const normalizeProductRecord = (record: Record<string, any>) => {
 export const transformProductData = (data: Record<string, any>) => {
   const images = extractStringValues(data.images);
   const badges = extractIds(data.badges);
-  const colorImageIds = extractIds(data.colorImageIds);
+  const categoryIds = extractIds(data.categoryIds);
 
   return {
     prName: data.prName || "",
@@ -52,9 +51,8 @@ export const transformProductData = (data: Record<string, any>) => {
     weight: data.weight ? Number(data.weight) : 0,
     discount: data.discount ? Number(data.discount) : 0,
     categoryId: Number(data.categoryId),
+    categoryIds,
     brandId: data.brandId ? Number(data.brandId) : undefined,
-    // Always send array so clearing all colors on edit unlinks them
-    colorImageIds,
-    defaultColorImage: data.defaultColorImage || images[0] || "",
+    isActive: data.isActive ?? true,
   };
 };

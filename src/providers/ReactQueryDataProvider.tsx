@@ -34,7 +34,6 @@ const ADMIN_CATALOG_RESOURCES = new Set([
   "product",
   "brand",
   "badge",
-  "colorImage",
 ]);
 
 const isAdminCatalogResource = (resource: string) =>

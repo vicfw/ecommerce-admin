@@ -29,3 +29,12 @@ export const createSubChildCategory = async (
 
   return response.data;
 };
+
+export const createLeafCategory = async (payload: CreateCategoryPayload) => {
+  const response = await apiClient.post<AxiosResponse<CreateCategoryResponse>>(
+    "/category/leaf",
+    payload
+  );
+
+  return response.data;
+};

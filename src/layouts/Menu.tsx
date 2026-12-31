@@ -4,7 +4,6 @@ import ListSubheader from "@mui/material/ListSubheader";
 import CategoryIcon from "@mui/icons-material/Category";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import BrandingWatermarkIcon from "@mui/icons-material/BrandingWatermark";
-import PaletteIcon from "@mui/icons-material/Palette";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import DashboardIcon from "@mui/icons-material/Dashboard";
@@ -54,11 +53,6 @@ export const Menu = () => (
         to="/brand"
         primaryText="Brands"
         leftIcon={<BrandingWatermarkIcon />}
-      />
-      <RaMenu.Item
-        to="/colorImage"
-        primaryText="Color Images"
-        leftIcon={<PaletteIcon />}
       />
       <RaMenu.Item
         to="/badge"

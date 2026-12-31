@@ -8,6 +8,7 @@ import {
   ReferenceField,
   FunctionField,
 } from "react-admin";
+import Chip from "@mui/material/Chip";
 
 export const ProductList = () => {
   return (
@@ -53,9 +54,29 @@ export const ProductList = () => {
         <NumberField source="reservedQuantity" label="Reserved" />
         <FunctionField
           label="Available"
-          render={(record: { quantity?: number; reservedQuantity?: number }) =>
-            Math.max(0, (record.quantity ?? 0) - (record.reservedQuantity ?? 0))
-          }
+          render={(record: {
+            quantity?: number;
+            reservedQuantity?: number;
+            variants?: Array<{ isDefault?: boolean; isUnlimitedStock?: boolean }>;
+          }) => {
+            const def =
+              record.variants?.find((v) => v.isDefault) ?? record.variants?.[0];
+            if (def?.isUnlimitedStock) return "Unlimited";
+            return Math.max(
+              0,
+              (record.quantity ?? 0) - (record.reservedQuantity ?? 0)
+            );
+          }}
+        />
+        <FunctionField
+          label="Status"
+          render={(record: { isActive?: boolean }) => (
+            <Chip
+              size="small"
+              label={record.isActive === false ? "Inactive" : "Active"}
+              color={record.isActive === false ? "default" : "success"}
+            />
+          )}
         />
         <EditButton />
         <DeleteButton />
